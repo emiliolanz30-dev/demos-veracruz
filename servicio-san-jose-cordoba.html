@@ -92,6 +92,39 @@ h2{font-size:clamp(30px,6.4vw,50px);margin-bottom:14px}
 .hero .cta{opacity:0;animation:fade .8s .9s forwards}
 .hero .sub{margin-top:14px;font-size:14px;opacity:.85}
 
+/* foto real de portada */
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center;animation:zoom 14s var(--ease) forwards}
+.hero.has-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.45) 35%,rgba(0,0,0,.85) 100%)}
+.has-photo .hero-art{display:none}
+.has-photo h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* menu que aparece al bajar */
+.nav{position:fixed;left:0;right:0;top:0;z-index:40;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);transform:translateY(-102%);transition:transform .35s var(--ease)}
+.nav.on{transform:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.nav b{font-family:var(--head);font-size:19px;line-height:1.15}
+.nav .links{display:none;gap:26px;font-weight:600;font-size:15px}
+.nav .links a{text-decoration:none}
+.nav .links a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px;text-decoration-thickness:2px}
+.nav .go{background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+@media(min-width:900px){.nav .links{display:flex}}
+/* franja de confianza */
+.trust{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;padding:22px 0}
+.trust li b{display:block;font-family:var(--head);font-size:24px;line-height:1.15}
+.trust li span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+@media(min-width:800px){.trust ul{grid-template-columns:repeat(4,1fr)}.trust li+li{border-left:1px solid var(--line);padding-left:22px}}
+/* sintomas */
+.symp{padding-bottom:40px}
+.chips{display:grid;gap:10px;margin-top:24px}
+.chips a{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px 20px;font-weight:600;transition:border-color .18s var(--ease),transform .18s var(--ease)}
+.chips a::after{content:"\2192";color:var(--accent);font-size:22px;line-height:1}
+.chips a:hover{border-color:var(--accent);transform:translateY(-2px)}
+@media(min-width:800px){.chips{grid-template-columns:repeat(3,1fr)}}
+/* aparicion suave */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
 /* tarjeta de datos (solo escritorio) */
 .info-card{display:none;background:var(--surface);color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);opacity:0;animation:fade .9s 1s forwards}
 .info-card .rate{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
@@ -223,6 +256,7 @@ footer span{opacity:.75}
 </head>
 <body>
 
+<nav class="nav" id="nav" aria-label="Secciones"><div class="wrap"><b>Servicio San Jos&#233;</b><div class="links"><a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#cotiza">Cotizar</a><a href="#contacto">Ubicaci&oacute;n</a></div><a class="go" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto." target="_blank" rel="noopener">WhatsApp</a></div></nav>
 <header class="hero" id="inicio">
   <div class="hero-bg"></div>
   <div class="hero-art" aria-hidden="true"><svg viewBox='0 0 400 800' preserveAspectRatio='xMidYMid slice'><g stroke='#ffb000' stroke-opacity='.18' stroke-width='26'><path d='M-60 190L260 -130M-60 330L400 -130M-60 470L400 10M-60 610L400 150M-60 750L400 290M-60 890L400 430'/></g><g fill='none' stroke='#ffffff' stroke-opacity='.12' stroke-width='6' stroke-linecap='round'><circle cx='290' cy='330' r='86'/><circle cx='290' cy='330' r='34'/><path d='M290 226v-26M290 460v-26M186 330h-26M420 330h-26M217 257l-18-18M381 421l-18-18M363 257l18-18M199 421l-18 18'/></g></svg></div>
@@ -254,7 +288,7 @@ footer span{opacity:.75}
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Servicio mec&#225;nico</span><span>Atenci&#243;n por WhatsApp</span><span>Cotiza sin compromiso</span><span>Xalapa, Veracruz</span><span>Servicio mec&#225;nico</span><span>Atenci&#243;n por WhatsApp</span><span>Cotiza sin compromiso</span><span>Xalapa, Veracruz</span></div></div>
+<div class="trust"><div class="wrap"><ul><li><b>4.6 <span class="stars" style="display:inline;color:#e8a400;font-size:17px">&#9733;</span></b><span>Calificaci&oacute;n en Google</span></li><li><b>44</b><span>Opiniones en Google Maps</span></li><li><b>C&#243;rdoba</b><span>San Nicol&#225;s, C&#243;rdoba</span></li><li><b>WhatsApp</b><span>271 224 0071</span></li></ul></div></div>
 
 <section class="services" id="servicios">
   <div class="wrap">
@@ -263,10 +297,12 @@ footer span{opacity:.75}
         <h2>Cuida tu auto con Servicio San Jos&#233;</h2>
         <p class="lead">Cu&#233;ntanos qu&#233; necesitas y te respondemos por WhatsApp.</p>
       </div>
-      <div class="cards"><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'/></svg></div><h3>Revisi&#243;n y reparaci&#243;n</h3><p>Cu&#233;ntanos qu&#233; le pasa a tu auto y te orientamos.</p><a class="more" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto.">Cotiza gratis por WhatsApp</a></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg></div><h3>Pregunta sin compromiso</h3><p>Escr&#237;benos por WhatsApp con tu duda o el s&#237;ntoma que notas.</p><a class="more" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto.">Cotiza gratis por WhatsApp</a></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d='M20 6 9 17l-5-5'/></svg></div><h3>Atenci&#243;n en Xalapa</h3><p>Taller en San Nicol&#225;s, C&#243;rdoba.</p><a class="more" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto.">Cotiza gratis por WhatsApp</a></article></div>
+      <div class="cards"><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'/></svg></div><h3>Revisi&#243;n y reparaci&#243;n</h3><p>Cu&#233;ntanos qu&#233; le pasa a tu auto y te orientamos.</p><a class="more" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto.">Cotiza gratis por WhatsApp</a></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg></div><h3>Pregunta sin compromiso</h3><p>Escr&#237;benos por WhatsApp con tu duda o el s&#237;ntoma que notas.</p><a class="more" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto.">Cotiza gratis por WhatsApp</a></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d='M20 6 9 17l-5-5'/></svg></div><h3>Atenci&#243;n en C&#243;rdoba</h3><p>Taller en San Nicol&#225;s, C&#243;rdoba.</p><a class="more" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%20mi%20auto.">Cotiza gratis por WhatsApp</a></article></div>
     </div>
   </div>
 </section>
+
+<section class="symp" id="sintomas"><div class="wrap"><h2>&iquest;Qu&eacute; le pasa a tu auto?</h2><p class="lead">Toca lo que notas y se abre WhatsApp con el mensaje escrito.</p><div class="chips"><a target="_blank" rel="noopener" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20pagina%20web.%20Mi%20auto%3A%20Hace%20un%20ruido%20raro">Hace un ruido raro</a><a target="_blank" rel="noopener" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20pagina%20web.%20Mi%20auto%3A%20Se%20prendi%C3%B3%20una%20luz%20en%20el%20tablero">Se prendi&#243; una luz en el tablero</a><a target="_blank" rel="noopener" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20pagina%20web.%20Mi%20auto%3A%20No%20quiere%20arrancar">No quiere arrancar</a><a target="_blank" rel="noopener" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20pagina%20web.%20Mi%20auto%3A%20Los%20frenos%20se%20sienten%20raros">Los frenos se sienten raros</a><a target="_blank" rel="noopener" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20pagina%20web.%20Mi%20auto%3A%20Se%20calienta%20de%20m%C3%A1s">Se calienta de m&#225;s</a><a target="_blank" rel="noopener" href="https://wa.me/522712240071?text=Hola%2C%20vi%20su%20pagina%20web.%20Mi%20auto%3A%20Toca%20su%20servicio">Toca su servicio</a></div></div></section>
 
 
 
@@ -363,6 +399,14 @@ footer span{opacity:.75}
     old.classList.add('out'); setTimeout(show,260);
   }
   steps[0].classList.add('active'); bar.style.width = (1/total*100)+'%';
+  var nav=document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('on', window.scrollY > window.innerHeight*0.7); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  if(!reduce && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('section > .wrap').forEach(function(x){ x.classList.add('reveal'); io.observe(x); });
+  }
 })();
 </script>
 </body>
